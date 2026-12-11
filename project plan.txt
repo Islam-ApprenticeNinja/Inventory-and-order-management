@@ -1,0 +1,533 @@
+# Build an AI-Assisted Inventory & Order Management System
+
+## 1. Project Overview
+
+Act as a Senior Full-Stack .NET Engineer and UI/UX Designer.
+
+Build a complete, production-minded Inventory & Order Management System designed as a professional GitHub portfolio project for a Junior .NET Backend Developer.
+
+The application should provide a modern SaaS-style dashboard for managing products, inventory, warehouses, customers, and sales orders.
+
+The project must be fully functional, locally runnable, and easy to install by anyone cloning the GitHub repository.
+
+This is not a mockup or a static dashboard. All UI components must interact with a real backend API and persistent database.
+
+## 2. Technology Stack
+
+### Backend
+- C#
+- ASP.NET Core Web API (.NET 10 LTS)
+- Entity Framework Core
+- SQLite as the default database provider
+- ASP.NET Core Identity or a properly implemented authentication solution
+- JWT Authentication
+- Role-Based Authorization
+- FluentValidation
+- Dependency Injection
+- Swagger / OpenAPI
+- xUnit
+- Integration Testing
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- shadcn/ui
+- Recharts for charts
+- Lucide Icons
+- React Router
+- TanStack Query for API state management
+- React Hook Form with Zod validation
+
+### Database
+- SQLite
+- Entity Framework Core Migrations
+
+Do not require SQL Server, cloud databases, or external database servers.
+
+## 3. Local Database Initialization (Critical Requirement)
+
+The application must automatically initialize its database when launched for the first time.
+
+Requirements:
+
+1. Use SQLite as the default database.
+2. Automatically create the database file if it does not exist.
+3. Automatically apply all pending EF Core migrations during application startup.
+4. Create the necessary database directory if missing.
+5. Seed initial demo data only when the database is empty.
+6. Preserve existing user data between application restarts.
+7. Never drop or recreate an existing database automatically.
+8. Never overwrite existing user data during initialization.
+
+Store the database outside the cloned repository, using the operating system's application data directory.
+
+For example:
+- Windows: LocalAppData/InventoryManagement/
+- Linux: ~/.local/share/InventoryManagement/
+- macOS: ~/Library/Application Support/InventoryManagement/
+
+Use a configurable database path so developers can override the default location.
+
+The database initialization process must be safe, repeatable, and idempotent.
+
+SQLite must work out of the box without requiring users to configure connection strings manually.
+
+## 4. Application Architecture
+
+Use a simplified Clean Architecture approach.
+
+Organize the solution into:
+
+- Inventory.API
+- Inventory.Application
+- Inventory.Domain
+- Inventory.Infrastructure
+- Inventory.UnitTests
+- Inventory.IntegrationTests
+
+Responsibilities:
+
+**Domain**
+- Entities
+- Enums
+- Business Rules
+- Domain Exceptions
+
+**Application**
+- DTOs
+- Services
+- Interfaces
+- Validation
+- Use Cases
+
+**Infrastructure**
+- EF Core DbContext
+- Entity Configurations
+- SQLite Provider
+- Repository Implementations
+- Database Initialization
+- Data Seeding
+
+**API**
+- Controllers
+- Authentication
+- Middleware
+- Dependency Injection Configuration
+- Swagger
+
+Avoid unnecessary abstractions and design patterns. Prioritize maintainability and understandable code.
+
+## 5. Core Business Modules
+
+### Authentication & Authorization
+- User Registration
+- Login
+- JWT Token Generation
+- Password Hashing
+- Role-Based Authorization
+- Admin and Employee roles
+- Secure API endpoints
+
+### Product Management
+- Create, Read, Update, Delete Products
+- Product SKU
+- Product Name
+- Description
+- Category
+- Purchase Price
+- Selling Price
+- Current Stock
+- Minimum Stock Level
+- Product Image URL
+- Active/Inactive Status
+- Search, Filtering, Sorting, Pagination
+
+### Category Management
+- Category CRUD
+- Category-product relationships
+- Prevent invalid category deletion when products are associated.
+
+### Warehouse Management
+- Multiple warehouses
+- Warehouse details
+- Stock quantities per warehouse
+- Stock transfers between warehouses
+
+### Inventory Management
+- Stock In
+- Stock Out
+- Stock Adjustments
+- Stock Movement History
+- Low Stock Alerts
+- Prevent negative inventory
+- Track inventory changes and responsible users
+
+### Customer Management
+- Customer CRUD
+- Contact Information
+- Customer Order History
+- Customer Details
+
+### Order Management
+- Create Sales Orders
+- Add Multiple Products
+- Calculate Subtotals and Grand Total
+- Apply Discounts
+- Order Status Management
+- Confirm Orders
+- Cancel Orders
+- Automatically update inventory
+- Restore inventory when eligible orders are cancelled
+
+Important Business Rules:
+
+- Never allow orders exceeding available stock.
+- Validate product availability before confirming an order.
+- Calculate prices on the server, never trust frontend totals.
+- Use database transactions for operations affecting orders and inventory.
+- Prevent invalid order status transitions.
+- Record every stock movement.
+- Handle concurrent stock updates safely.
+
+## 6. Dashboard UI/UX Design
+
+The visual direction is inspired by modern SaaS inventory and business management dashboards.
+
+The design should be clean, bright, minimal, professional, and comfortable for extended use.
+
+### Overall Visual Style
+
+- Light theme by default.
+- White and very light gray backgrounds.
+- Soft, subtle borders.
+- Rounded cards and containers.
+- Subtle shadows.
+- Modern typography.
+- Consistent spacing.
+- Clear visual hierarchy.
+- Minimal visual clutter.
+- Professional business-oriented appearance.
+
+Avoid:
+- Dark or overly saturated backgrounds.
+- Excessive gradients.
+- Excessive animations.
+- Oversized typography.
+- Unnecessary decorative elements.
+- Generic template-like layouts.
+
+### Main Layout
+
+Create a responsive application shell containing:
+
+**Left Sidebar**
+- Company logo and application name.
+- Dashboard
+- Products
+- Categories
+- Inventory
+- Warehouses
+- Orders
+- Customers
+- Reports
+- Settings
+- User profile at the bottom.
+
+**Top Navigation Bar**
+- Page title and breadcrumbs.
+- Global search.
+- Notifications.
+- User avatar and account menu.
+
+### Dashboard Page
+
+Create a visually rich dashboard containing:
+
+1. Summary KPI Cards:
+   - Total Products
+   - Total Orders
+   - Total Revenue
+   - Low Stock Items
+
+2. Revenue Overview:
+   - Interactive line chart.
+   - Daily, weekly, and monthly filters.
+
+3. Order Statistics:
+   - Bar chart showing order trends.
+
+4. Recent Orders:
+   - Table with order ID, customer, date, amount, and status.
+
+5. Low Stock Products:
+   - Product name, SKU, available quantity, and stock status.
+
+6. Recent Inventory Activity:
+   - Stock In / Stock Out history.
+
+All dashboard statistics must come from actual API responses, not hardcoded frontend values.
+
+### Products Page
+
+- Professional data table.
+- Product images or thumbnails.
+- SKU and product information.
+- Category.
+- Price.
+- Stock quantity.
+- Status badges.
+- Search and filters.
+- Pagination.
+- Add Product button.
+- Edit and Delete actions.
+
+Use clean modal dialogs or dedicated forms for creating and editing products.
+
+### Orders Page
+
+- Orders data table.
+- Order status indicators.
+- Customer information.
+- Order total.
+- Order details page.
+- Create Order workflow.
+- Order confirmation and cancellation.
+
+### Inventory Page
+
+- Inventory overview.
+- Stock levels.
+- Low stock indicators.
+- Stock movement history.
+- Stock adjustment forms.
+- Warehouse selection.
+
+### Customers Page
+
+- Customer table.
+- Search and filtering.
+- Customer profile.
+- Order history.
+
+### Reports Page
+
+- Revenue reports.
+- Sales trends.
+- Best-selling products.
+- Inventory valuation.
+- Stock movement reports.
+
+### Responsive Design
+
+The application must work properly on:
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+Prioritize desktop dashboard quality while maintaining a usable mobile experience.
+
+## 7. API Design
+
+Follow RESTful API conventions.
+
+Example endpoints:
+
+Authentication:
+- POST /api/auth/register
+- POST /api/auth/login
+- GET /api/auth/me
+
+Products:
+- GET /api/products
+- GET /api/products/{id}
+- POST /api/products
+- PUT /api/products/{id}
+- DELETE /api/products/{id}
+
+Categories:
+- GET /api/categories
+- POST /api/categories
+- PUT /api/categories/{id}
+- DELETE /api/categories/{id}
+
+Orders:
+- GET /api/orders
+- GET /api/orders/{id}
+- POST /api/orders
+- POST /api/orders/{id}/confirm
+- POST /api/orders/{id}/cancel
+
+Inventory:
+- GET /api/inventory
+- GET /api/inventory/movements
+- POST /api/inventory/stock-in
+- POST /api/inventory/stock-out
+- POST /api/inventory/adjustments
+
+Dashboard:
+- GET /api/dashboard/summary
+- GET /api/dashboard/revenue
+- GET /api/dashboard/recent-orders
+- GET /api/dashboard/low-stock
+
+Implement:
+- Proper HTTP status codes.
+- Consistent API response structures.
+- Pagination metadata.
+- Input validation.
+- Global exception handling.
+- Meaningful error messages.
+- Swagger documentation.
+
+## 8. Testing Requirements
+
+Create meaningful automated tests.
+
+Unit Tests:
+- Product business rules.
+- Order total calculations.
+- Stock validation.
+- Order status transitions.
+- Inventory operations.
+
+Integration Tests:
+- API endpoints.
+- Authentication and authorization.
+- Product CRUD.
+- Order creation.
+- Inventory updates.
+- Database persistence.
+
+Use a separate SQLite database for integration tests and ensure test data is isolated.
+
+Do not claim tests pass unless they have actually been executed successfully.
+
+## 9. AI-Assisted Development Workflow
+
+This project should be developed using an AI-assisted development workflow.
+
+Use AI as a development assistant for:
+
+- Requirements analysis.
+- Database design review.
+- Architecture discussions.
+- Code generation assistance.
+- Code review.
+- Bug investigation.
+- Test case generation.
+- Documentation.
+
+However:
+
+- Review generated code before accepting it.
+- Do not blindly accept AI suggestions.
+- Verify business rules and security-sensitive implementations.
+- Run tests after meaningful changes.
+- Document important architecture decisions.
+- Maintain clear and meaningful Git commits.
+
+The final codebase must be understandable and maintainable by a human developer.
+
+## 10. GitHub Repository Requirements
+
+Create a professional GitHub repository.
+
+Include:
+
+- Comprehensive README.md
+- Project overview
+- Features
+- Technology stack
+- Architecture explanation
+- Database ERD
+- Installation instructions
+- Running instructions
+- Demo credentials
+- API documentation
+- Screenshots
+- Known limitations
+
+Include:
+- .gitignore
+- .editorconfig
+- LICENSE
+- Clear folder structure
+
+Never commit:
+- Database files
+- Passwords
+- JWT secrets
+- Environment-specific configuration
+- User-generated private data
+
+## 11. Easy Setup and Execution
+
+The project must be easy to run after cloning the repository.
+
+Prerequisites should be limited to:
+- .NET 10 SDK
+- Node.js LTS and npm
+
+Provide setup scripts for Windows PowerShell and a cross-platform alternative where practical.
+
+The setup process should:
+1. Restore backend dependencies.
+2. Install frontend dependencies.
+3. Apply database migrations or prepare automatic migration on startup.
+4. Build the application.
+5. Prepare the local environment.
+
+Provide simple startup commands for running both frontend and backend.
+
+The first application launch should automatically create and initialize the SQLite database.
+
+Provide clear instructions for accessing the application and Swagger.
+
+## 12. Development Strategy
+
+Do not attempt to generate the entire project in one response.
+
+Work incrementally in clearly defined phases:
+
+Phase 1: Requirements analysis and architecture design.
+
+Phase 2: Database schema and entity relationships.
+
+Phase 3: Backend project setup and database initialization.
+
+Phase 4: Authentication and authorization.
+
+Phase 5: Product and category management.
+
+Phase 6: Inventory and warehouse management.
+
+Phase 7: Orders and business logic.
+
+Phase 8: Dashboard and frontend integration.
+
+Phase 9: Testing, validation, and bug fixing.
+
+Phase 10: Documentation and GitHub preparation.
+
+At the beginning of each phase:
+- Explain the objective.
+- Identify the files to be created or modified.
+- Explain important technical decisions.
+
+At the end of each phase:
+- Build and run the application.
+- Execute relevant tests.
+- Verify the implemented functionality.
+- Update project documentation.
+- Report completed tasks and remaining issues.
+
+Do not proceed to the next phase if the current phase has critical unresolved errors.
+
+## Final Objective
+
+Deliver a complete, functional, visually polished Inventory & Order Management System that demonstrates real-world backend development skills, sound software architecture, database management, API design, business logic, automated testing, and AI-assisted software development.
+
+The final result must be suitable for public GitHub publication and for demonstrating during a Junior .NET Backend Developer technical interview.

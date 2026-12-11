@@ -1,0 +1,40 @@
+# .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+TestResults/
+coverage*/
+
+# SQLite & local database files (never commit databases)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Secrets & environment-specific configuration
+appsettings.Development.json
+appsettings.*.local.json
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Node / Vite / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
